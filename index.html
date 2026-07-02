@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TypeGame — Typing Speed Test</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1 class="logo">Type<span>Game</span></h1>
+      <p class="tagline">How fast can you type?</p>
+    </header>
+
+    <section class="stats" aria-live="polite">
+      <div class="stat">
+        <span class="stat-value" id="wpm">0</span>
+        <span class="stat-label">WPM</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="accuracy">100%</span>
+        <span class="stat-label">Accuracy</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="timer">--</span>
+        <span class="stat-label">Seconds</span>
+      </div>
+    </section>
+
+    <section class="controls">
+      <label class="mode-label" for="duration">Test length</label>
+      <div class="mode-buttons" id="duration" role="group" aria-label="Test length">
+        <button class="mode-btn active" data-duration="15">15s</button>
+        <button class="mode-btn" data-duration="30">30s</button>
+        <button class="mode-btn" data-duration="60">60s</button>
+      </div>
+    </section>
+
+    <section class="board">
+      <div class="words" id="words" aria-label="Text to type"></div>
+      <input
+        type="text"
+        id="input"
+        class="hidden-input"
+        autocomplete="off"
+        autocapitalize="off"
+        autocorrect="off"
+        spellcheck="false"
+        aria-label="Typing input"
+      />
+      <div class="overlay" id="overlay">
+        <p>Click here and start typing to begin</p>
+      </div>
+    </section>
+
+    <div class="result" id="result" hidden>
+      <h2>Time's up!</h2>
+      <p class="result-line"><strong id="result-wpm">0</strong> WPM · <strong id="result-acc">100%</strong> accuracy</p>
+      <p class="result-sub" id="result-chars"></p>
+    </div>
+
+    <button class="restart" id="restart">Restart (Tab / Enter)</button>
+
+    <footer class="footer">
+      <p>Type the highlighted words. Space moves to the next word. Good luck!</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
